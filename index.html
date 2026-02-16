@@ -23,8 +23,12 @@
       font-size: 16px;
       line-height: 1.6;
       color: #2D2D2D;
-      background: #FFFFFF;
+      background: #F3F4F6;
       min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
     }
 
     h1, h2, h3 {
@@ -32,20 +36,9 @@
       line-height: 1.3;
     }
 
-    h1 {
-      font-size: 28px;
-      font-weight: 700;
-    }
-
-    h2 {
-      font-size: 24px;
-      font-weight: 700;
-    }
-
-    h3 {
-      font-size: 20px;
-      font-weight: 600;
-    }
+    h1 { font-size: 28px; font-weight: 700; }
+    h2 { font-size: 24px; font-weight: 700; }
+    h3 { font-size: 20px; font-weight: 600; }
 
     p {
       font-size: 16px;
@@ -58,48 +51,63 @@
       color: #6B7280;
     }
 
-    /* ===== LAYOUT ===== */
-    .course-wrapper {
+    /* ===== COURSE CARD CONTAINER ===== */
+    .course-card {
+      background: #FFFFFF;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
       max-width: 960px;
-      margin: 0 auto;
-      padding: 0 40px;
-      min-height: 100vh;
+      width: 100%;
+      min-height: 600px;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
+      position: relative;
     }
 
-    /* ===== HEADER BAR ===== */
-    .course-header {
+    /* ===== HEADER STYLES ===== */
+    /* Dark header for content pages (2-4) */
+    .course-header-dark {
       background: #1A1A2E;
       color: #FFFFFF;
       padding: 16px 40px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 100;
     }
 
-    .course-header h1 {
+    .course-header-dark .header-title {
       color: #FFFFFF;
       font-size: 18px;
       font-weight: 600;
     }
 
-    .header-progress {
+    .course-header-dark .header-progress-text {
       font-size: 14px;
       color: #D1D5DB;
     }
 
-    /* ===== PROGRESS BAR ===== */
-    .progress-container {
+    /* Light header for quiz/completion pages (5-6) */
+    .course-header-light {
+      padding: 20px 40px 16px;
+      border-top: 4px solid #C22E2E;
+      border-bottom: 1px solid #E5E7EB;
+    }
+
+    .course-header-light .header-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1A1A2E;
+    }
+
+    /* ===== TOP PROGRESS BAR (under dark header) ===== */
+    .progress-bar-top {
       background: #E5E7EB;
       height: 4px;
       width: 100%;
     }
 
-    .progress-bar {
+    .progress-bar-top .fill {
       background: #C22E2E;
       height: 4px;
       transition: width 0.4s ease;
@@ -125,17 +133,49 @@
     .page-body {
       flex: 1;
       padding: 32px 40px;
-      max-width: 960px;
-      margin: 0 auto;
-      width: 100%;
     }
 
-    /* ===== CONTENT PANELS ===== */
-    .content-panel {
-      background: #F8F5F2;
-      border-radius: 12px;
-      padding: 24px;
-      margin-bottom: 24px;
+    /* ===== NAVIGATION FOOTER ===== */
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      border-top: 1px solid #E5E7EB;
+      background: #FFFFFF;
+    }
+
+    .nav-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-center .page-text {
+      font-size: 13px;
+      color: #6B7280;
+      font-weight: 600;
+    }
+
+    .nav-progress-track {
+      width: 120px;
+      height: 4px;
+      background: #E5E7EB;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .nav-progress-fill {
+      height: 4px;
+      background: #C22E2E;
+      border-radius: 2px;
+      transition: width 0.4s ease;
+    }
+
+    /* Spacer for when button is missing */
+    .nav-spacer {
+      width: 100px;
     }
 
     /* ===== BUTTONS ===== */
@@ -144,10 +184,10 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 32px;
+      padding: 12px 28px;
       border-radius: 8px;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 600;
       cursor: pointer;
       border: 2px solid transparent;
@@ -156,9 +196,7 @@
       line-height: 1;
     }
 
-    .btn:active {
-      transform: scale(0.98);
-    }
+    .btn:active { transform: scale(0.98); }
 
     .btn-primary {
       background: #C22E2E;
@@ -182,18 +220,18 @@
       color: #FFFFFF;
     }
 
-    .btn-success {
-      background: #1B7A6E;
+    .btn-dark {
+      background: #1A1A2E;
       color: #FFFFFF;
-      border-color: #1B7A6E;
+      border-color: #1A1A2E;
     }
 
-    .btn-success:hover, .btn-success:focus-visible {
-      background: #156257;
-      border-color: #156257;
+    .btn-dark:hover, .btn-dark:focus-visible {
+      background: #2D2D4E;
+      border-color: #2D2D4E;
     }
 
-    .btn:disabled, .btn-disabled {
+    .btn:disabled {
       background: #D1D5DB;
       color: #6B7280;
       border-color: #D1D5DB;
@@ -205,22 +243,6 @@
       color: #6B7280;
     }
 
-    /* ===== NAVIGATION FOOTER ===== */
-    .nav-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 40px;
-      border-top: 1px solid #E5E7EB;
-      background: #FFFFFF;
-    }
-
-    .nav-footer .page-indicator {
-      font-size: 14px;
-      color: #6B7280;
-      font-weight: 600;
-    }
-
     /* ===== PAGE 1 — WELCOME ===== */
     .welcome-page {
       display: flex;
@@ -228,24 +250,23 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      min-height: 100vh;
-      padding: 40px;
-      background: #FFFFFF;
+      flex: 1;
+      padding: 60px 40px;
     }
 
     .welcome-icon {
-      width: 160px;
-      height: 160px;
-      margin-bottom: 32px;
+      width: 140px;
+      height: 140px;
+      margin-bottom: 28px;
     }
 
     .welcome-page h1 {
-      font-size: 32px;
-      margin-bottom: 8px;
+      font-size: 30px;
+      margin-bottom: 6px;
     }
 
     .welcome-page .subtitle {
-      font-size: 20px;
+      font-size: 18px;
       color: #6B7280;
       font-weight: 400;
       margin-bottom: 32px;
@@ -253,12 +274,12 @@
 
     .welcome-page .btn-primary {
       margin-bottom: 16px;
-      padding: 14px 48px;
-      font-size: 18px;
+      padding: 14px 44px;
+      font-size: 17px;
     }
 
     .welcome-page .caption {
-      margin-top: 8px;
+      margin-top: 4px;
     }
 
     /* ===== PAGE 2 — CONTENT ===== */
@@ -268,6 +289,7 @@
 
     .content-section p {
       margin-bottom: 16px;
+      line-height: 1.7;
     }
 
     .content-image-container {
@@ -373,7 +395,7 @@
     }
 
     .statistic-number {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 700;
       color: #1A1A2E;
       margin-bottom: 16px;
@@ -387,24 +409,18 @@
       line-height: 1.6;
     }
 
-    /* ===== KNOWLEDGE CHECK PAGES (5-7) ===== */
+    /* ===== PAGE 5 — KNOWLEDGE CHECK ===== */
     .quiz-section {
-      max-width: 700px;
+      max-width: 680px;
       margin: 0 auto;
       width: 100%;
     }
 
-    .quiz-section h2 {
-      margin-bottom: 8px;
-    }
-
     .quiz-question-label {
       font-size: 14px;
-      color: #6B7280;
-      font-weight: 600;
+      color: #1A1A2E;
+      font-weight: 700;
       margin-bottom: 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
     }
 
     .quiz-question {
@@ -412,6 +428,7 @@
       font-weight: 600;
       color: #1A1A2E;
       margin-bottom: 24px;
+      line-height: 1.4;
     }
 
     .quiz-options {
@@ -423,7 +440,7 @@
     }
 
     .quiz-option {
-      background: #F8F5F2;
+      background: #FFFFFF;
       border: 2px solid #E5E7EB;
       border-radius: 12px;
       padding: 16px 20px;
@@ -433,14 +450,14 @@
       transition: border-color 0.2s, background 0.2s;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       text-align: left;
       width: 100%;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
 
-    .quiz-option:hover, .quiz-option:focus-visible {
-      border-color: #C22E2E;
+    .quiz-option:hover:not(.disabled), .quiz-option:focus-visible:not(.disabled) {
+      border-color: #9CA3AF;
     }
 
     .quiz-option.selected {
@@ -459,46 +476,73 @@
     }
 
     .quiz-option.disabled {
-      cursor: not-allowed;
-      opacity: 0.7;
+      cursor: default;
     }
 
-    .quiz-option .option-letter {
+    .quiz-option.disabled:not(.correct):not(.incorrect) {
+      opacity: 0.5;
+    }
+
+    /* Option circle — outlined by default */
+    .quiz-option .option-indicator {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 32px;
-      height: 32px;
-      min-width: 32px;
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
       border-radius: 50%;
-      background: #E5E7EB;
+      border: 2px solid #D1D5DB;
+      background: #FFFFFF;
       font-weight: 700;
       font-size: 14px;
-      color: #1A1A2E;
+      color: #6B7280;
+      transition: all 0.2s;
     }
 
-    .quiz-option.selected .option-letter {
+    .quiz-option.selected .option-indicator {
+      border-color: #C22E2E;
       background: #C22E2E;
       color: #FFFFFF;
     }
 
-    .quiz-option.correct .option-letter {
+    .quiz-option.correct .option-indicator {
+      border-color: #1B7A6E;
       background: #1B7A6E;
       color: #FFFFFF;
     }
 
-    .quiz-option.incorrect .option-letter {
+    .quiz-option.incorrect .option-indicator {
+      border-color: #D4392E;
       background: #D4392E;
       color: #FFFFFF;
     }
 
+    /* Icons inside indicators after submit */
+    .quiz-option .indicator-letter { display: inline; }
+    .quiz-option .indicator-icon { display: none; }
+
+    .quiz-option.correct .indicator-letter,
+    .quiz-option.incorrect .indicator-letter { display: none; }
+
+    .quiz-option.correct .indicator-icon,
+    .quiz-option.incorrect .indicator-icon { display: inline; }
+
+    .quiz-option .option-text {
+      flex: 1;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+
+    /* Feedback with left border accent */
     .quiz-feedback {
       display: none;
       padding: 16px 20px;
-      border-radius: 12px;
+      border-radius: 8px;
       margin-bottom: 24px;
       font-size: 15px;
       line-height: 1.5;
+      border-left: 4px solid transparent;
     }
 
     .quiz-feedback.visible {
@@ -507,19 +551,22 @@
 
     .quiz-feedback.correct {
       background: #ECFDF5;
-      border: 1px solid #1B7A6E;
+      border-left-color: #1B7A6E;
       color: #065F46;
     }
 
     .quiz-feedback.incorrect {
       background: #FEF2F2;
-      border: 1px solid #D4392E;
+      border-left-color: #D4392E;
       color: #991B1B;
     }
 
-    .quiz-feedback strong {
-      display: block;
+    .quiz-feedback .feedback-title {
+      font-weight: 700;
       margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .quiz-submit-row {
@@ -527,7 +574,7 @@
       justify-content: flex-start;
     }
 
-    /* ===== FINAL PAGE ===== */
+    /* ===== PAGE 6 — COURSE COMPLETE ===== */
     .final-page {
       display: flex;
       flex-direction: column;
@@ -539,63 +586,66 @@
     }
 
     .final-icon {
-      width: 100px;
-      height: 100px;
-      margin-bottom: 24px;
+      width: 90px;
+      height: 90px;
+      margin-bottom: 20px;
     }
 
     .final-page h2 {
-      margin-bottom: 8px;
+      font-size: 26px;
+      margin-bottom: 12px;
     }
 
     .final-page .score-display {
-      font-size: 48px;
+      font-size: 22px;
       font-weight: 700;
       color: #1B7A6E;
-      margin: 16px 0;
+      margin-bottom: 12px;
     }
 
-    .final-page .score-label {
-      font-size: 16px;
+    .final-page .score-description {
+      font-size: 15px;
       color: #6B7280;
+      max-width: 480px;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .takeaway-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      width: 100%;
+      max-width: 560px;
       margin-bottom: 32px;
     }
 
-    .score-breakdown {
+    .takeaway-card {
       background: #F8F5F2;
       border-radius: 12px;
-      padding: 24px 32px;
-      margin-bottom: 32px;
-      text-align: left;
-      width: 100%;
-      max-width: 480px;
-    }
-
-    .score-breakdown h3 {
-      margin-bottom: 16px;
-      font-size: 16px;
-    }
-
-    .score-row {
+      padding: 20px;
       display: flex;
-      justify-content: space-between;
-      padding: 8px 0;
-      font-size: 15px;
-      border-bottom: 1px solid #E5E7EB;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
     }
 
-    .score-row:last-child {
-      border-bottom: none;
+    .takeaway-card .takeaway-icon {
+      width: 40px;
+      height: 40px;
     }
 
-    .score-row .result-correct {
-      color: #1B7A6E;
-      font-weight: 600;
+    .takeaway-card p {
+      font-size: 14px;
+      color: #2D2D2D;
+      margin: 0;
+      line-height: 1.5;
     }
 
-    .score-row .result-incorrect {
-      color: #D4392E;
-      font-weight: 600;
+    .final-page .btn-primary {
+      padding: 14px 40px;
+      font-size: 16px;
     }
 
     /* ===== SKIP LINK ===== */
@@ -612,9 +662,7 @@
       border-radius: 0 0 8px 0;
     }
 
-    .skip-link:focus {
-      top: 0;
-    }
+    .skip-link:focus { top: 0; }
 
     /* ===== SCREEN READER ONLY ===== */
     .sr-only {
@@ -644,61 +692,34 @@
 
     /* ===== RESPONSIVE ===== */
     @media (max-width: 768px) {
-      .course-header {
-        padding: 12px 20px;
-      }
+      body { padding: 12px; }
 
-      .page-body {
-        padding: 24px 20px;
-      }
+      .course-card { border-radius: 12px; min-height: auto; }
 
-      .nav-footer {
-        padding: 16px 20px;
-      }
+      .course-header-dark { padding: 14px 20px; }
+      .course-header-light { padding: 16px 20px 12px; }
 
-      .steps-grid {
-        grid-template-columns: 1fr;
-      }
+      .page-body { padding: 24px 20px; }
+      .nav-footer { padding: 16px 20px; }
 
-      .welcome-page {
-        padding: 24px;
-      }
+      .steps-grid { grid-template-columns: 1fr; }
 
-      .welcome-page h1 {
-        font-size: 26px;
-      }
+      .welcome-page { padding: 40px 24px; }
+      .welcome-page h1 { font-size: 26px; }
 
-      .statistic-number {
-        font-size: 20px;
-      }
+      .statistic-number { font-size: 18px; }
 
-      .score-breakdown {
-        padding: 16px 20px;
-      }
+      .takeaway-cards { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 480px) {
-      body {
-        font-size: 15px;
-      }
+      body { font-size: 15px; padding: 8px; }
+      h1 { font-size: 24px; }
+      h2 { font-size: 20px; }
 
-      h1 {
-        font-size: 24px;
-      }
+      .welcome-icon { width: 110px; height: 110px; }
 
-      h2 {
-        font-size: 20px;
-      }
-
-      .welcome-icon {
-        width: 120px;
-        height: 120px;
-      }
-
-      .btn {
-        padding: 10px 24px;
-        font-size: 15px;
-      }
+      .btn { padding: 10px 20px; font-size: 14px; }
     }
   </style>
 </head>
@@ -709,457 +730,369 @@
   <!-- Live region for screen reader announcements -->
   <div id="live-region" class="live-region" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- ============================================================ -->
-  <!-- PAGE 1 — WELCOME / INTRO                                     -->
-  <!-- ============================================================ -->
-  <div id="page-1" class="page active" role="main" aria-label="Welcome page">
-    <div class="welcome-page" id="main-content">
-      <!-- AED Heart Icon (SVG inline for self-contained) -->
-      <svg class="welcome-icon" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <circle cx="80" cy="80" r="78" fill="#FEF2F2" stroke="#C22E2E" stroke-width="2"/>
-        <path d="M80 130C80 130 35 95 35 65C35 50 47 40 60 40C68 40 75 44 80 50C85 44 92 40 100 40C113 40 125 50 125 65C125 95 80 130 80 130Z" fill="#C22E2E"/>
-        <path d="M62 75H74L79 62L85 88L91 70H98" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
+  <!-- ===== COURSE CARD ===== -->
+  <div class="course-card" id="main-content">
 
-      <h1>Basic AED Awareness</h1>
-      <p class="subtitle">Need to Know to Save a Life</p>
-
-      <button class="btn btn-primary" onclick="navigateTo(2)" aria-label="Begin Course - navigate to first lesson">
-        Begin Course
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </button>
-
-      <p class="caption" aria-label="Estimated completion time: 10 minutes">Estimated time: 10 minutes</p>
-    </div>
-  </div>
-
-  <!-- ============================================================ -->
-  <!-- PAGE 2 — WHAT IS AN AED?                                     -->
-  <!-- ============================================================ -->
-  <div id="page-2" class="page" role="main" aria-label="What is an AED - Page 2 of 8">
-    <!-- Header -->
-    <header class="course-header">
-      <h1>Basic AED Awareness</h1>
-      <span class="header-progress" aria-label="Page 2 of 8">2 of 8</span>
-    </header>
-    <div class="progress-container" role="progressbar" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" aria-label="Course progress: 25%">
-      <div class="progress-bar" style="width: 25%"></div>
-    </div>
-
-    <div class="page-body">
-      <section class="content-section">
-        <h2>What is an AED?</h2>
-        <p>An <strong>Automated External Defibrillator (AED)</strong> is a portable electronic device that automatically diagnoses life-threatening cardiac arrhythmias and delivers an electrical shock to restore a normal heart rhythm.</p>
-        <p>AEDs are designed to be used by non-medical personnel. They provide step-by-step voice and visual prompts to guide the user through the process.</p>
-
-        <div class="content-image-container" aria-hidden="false">
-          <!-- AED Device Illustration -->
-          <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of an Automated External Defibrillator device with electrode pads">
-            <!-- Background -->
-            <rect x="10" y="10" width="380" height="240" rx="16" fill="#F8F5F2"/>
-            <!-- AED Device Body -->
-            <rect x="120" y="40" width="160" height="120" rx="12" fill="#1A1A2E"/>
-            <rect x="130" y="50" width="140" height="60" rx="6" fill="#2D4A3E"/>
-            <!-- Screen content -->
-            <path d="M170 70L185 85L210 65" stroke="#1B7A6E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- Heart icon on device -->
-            <path d="M200 100C200 100 185 92 185 85C185 81 188 78 192 78C195 78 198 80 200 82C202 80 205 78 208 78C212 78 215 81 215 85C215 92 200 100 200 100Z" fill="#C22E2E"/>
-            <!-- Power button -->
-            <circle cx="155" cy="140" r="10" fill="#1B7A6E"/>
-            <text x="155" y="144" text-anchor="middle" fill="white" font-size="12" font-weight="bold">I</text>
-            <!-- Status indicator -->
-            <circle cx="245" cy="140" r="6" fill="#C22E2E"/>
-            <!-- Electrode pads with wires -->
-            <path d="M140 160L100 200" stroke="#6B7280" stroke-width="2" stroke-dasharray="4 2"/>
-            <path d="M260 160L300 200" stroke="#6B7280" stroke-width="2" stroke-dasharray="4 2"/>
-            <!-- Left pad -->
-            <rect x="70" y="195" width="60" height="40" rx="8" fill="#F8F5F2" stroke="#6B7280" stroke-width="1.5"/>
-            <text x="100" y="218" text-anchor="middle" fill="#6B7280" font-size="10">PAD 1</text>
-            <!-- Right pad -->
-            <rect x="270" y="195" width="60" height="40" rx="8" fill="#F8F5F2" stroke="#6B7280" stroke-width="1.5"/>
-            <text x="300" y="218" text-anchor="middle" fill="#6B7280" font-size="10">PAD 2</text>
-          </svg>
-        </div>
-      </section>
-    </div>
-
-    <!-- Navigation Footer -->
-    <nav class="nav-footer" aria-label="Page navigation">
-      <button class="btn btn-secondary" onclick="navigateTo(1)" aria-label="Go back to previous page">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M10 13L5 8L10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        Back
-      </button>
-      <span class="page-indicator" aria-hidden="true">2 / 8</span>
-      <button class="btn btn-primary" onclick="navigateTo(3)" aria-label="Go to next page">
-        Next
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </button>
-    </nav>
-  </div>
-
-  <!-- ============================================================ -->
-  <!-- PAGE 3 — HOW TO USE AN AED: STEP BY STEP                    -->
-  <!-- ============================================================ -->
-  <div id="page-3" class="page" role="main" aria-label="How to Use an AED Step by Step - Page 3 of 8">
-    <header class="course-header">
-      <h1>Basic AED Awareness</h1>
-      <span class="header-progress" aria-label="Page 3 of 8">3 of 8</span>
-    </header>
-    <div class="progress-container" role="progressbar" aria-valuenow="37" aria-valuemin="0" aria-valuemax="100" aria-label="Course progress: 37%">
-      <div class="progress-bar" style="width: 37.5%"></div>
-    </div>
-
-    <div class="page-body">
-      <section class="content-section">
-        <h2>How to Use an AED: Step by Step</h2>
-        <p class="steps-instruction">Click each step to learn more.</p>
-
-        <div class="steps-grid" role="list" aria-label="AED usage steps">
-          <!-- Step 1 -->
-          <button class="step-card" role="listitem"
-                  onclick="toggleStep(this, 1)"
-                  aria-expanded="false"
-                  aria-controls="step-detail-1"
-                  data-step="1">
-            <span class="step-number" aria-hidden="true">1</span>
-            <div class="step-title">Call 911</div>
-            <div class="step-detail" id="step-detail-1">
-              Before using the AED, call 911 (or your local emergency number) or instruct someone nearby to call. Early activation of emergency services is critical for survival.
-            </div>
-          </button>
-
-          <!-- Step 2 -->
-          <button class="step-card" role="listitem"
-                  onclick="toggleStep(this, 2)"
-                  aria-expanded="false"
-                  aria-controls="step-detail-2"
-                  data-step="2">
-            <span class="step-number" aria-hidden="true">2</span>
-            <div class="step-title">Power on the AED</div>
-            <div class="step-detail" id="step-detail-2">
-              Open the AED case and press the power button. The device will begin giving you voice prompts. Follow the audio and visual instructions carefully.
-            </div>
-          </button>
-
-          <!-- Step 3 -->
-          <button class="step-card" role="listitem"
-                  onclick="toggleStep(this, 3)"
-                  aria-expanded="false"
-                  aria-controls="step-detail-3"
-                  data-step="3">
-            <span class="step-number" aria-hidden="true">3</span>
-            <div class="step-title">Attach the pads</div>
-            <div class="step-detail" id="step-detail-3">
-              Remove or cut away clothing from the chest. Peel the backing from the electrode pads and place them exactly as shown in the diagrams on the pads &mdash; one on the upper right chest, one on the lower left side.
-            </div>
-          </button>
-
-          <!-- Step 4 -->
-          <button class="step-card" role="listitem"
-                  onclick="toggleStep(this, 4)"
-                  aria-expanded="false"
-                  aria-controls="step-detail-4"
-                  data-step="4">
-            <span class="step-number" aria-hidden="true">4</span>
-            <div class="step-title">Deliver the shock</div>
-            <div class="step-detail" id="step-detail-4">
-              The AED will analyze the heart rhythm. If a shock is advised, make sure no one is touching the person and press the shock button. Continue CPR as directed by the device until help arrives.
-            </div>
-          </button>
-        </div>
-      </section>
-    </div>
-
-    <nav class="nav-footer" aria-label="Page navigation">
-      <button class="btn btn-secondary" onclick="navigateTo(2)" aria-label="Go back to previous page">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M10 13L5 8L10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        Back
-      </button>
-      <span class="page-indicator" aria-hidden="true">3 / 8</span>
-      <button class="btn btn-primary" onclick="navigateTo(4)" aria-label="Go to next page">
-        Next
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </button>
-    </nav>
-  </div>
-
-  <!-- ============================================================ -->
-  <!-- PAGE 4 — KEY STATISTIC                                       -->
-  <!-- ============================================================ -->
-  <div id="page-4" class="page" role="main" aria-label="Key Statistic - Page 4 of 8">
-    <header class="course-header">
-      <h1>Basic AED Awareness</h1>
-      <span class="header-progress" aria-label="Page 4 of 8">4 of 8</span>
-    </header>
-    <div class="progress-container" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" aria-label="Course progress: 50%">
-      <div class="progress-bar" style="width: 50%"></div>
-    </div>
-
-    <div class="page-body">
-      <div class="statistic-page">
-        <!-- Heart Icon -->
-        <svg class="statistic-icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <circle cx="40" cy="40" r="38" fill="#FEF2F2" stroke="#C22E2E" stroke-width="2"/>
-          <path d="M40 58C40 58 22 46 22 34C22 28 26 24 32 24C36 24 39 26 40 29C41 26 44 24 48 24C54 24 58 28 58 34C58 46 40 58 40 58Z" fill="#C22E2E"/>
+    <!-- ============================================================ -->
+    <!-- PAGE 1 — WELCOME / INTRO                                     -->
+    <!-- ============================================================ -->
+    <div id="page-1" class="page active" role="main" aria-label="Welcome page">
+      <div class="welcome-page">
+        <!-- AED Heart Icon -->
+        <svg class="welcome-icon" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="80" cy="80" r="78" fill="#FEF2F2" stroke="#C22E2E" stroke-width="2"/>
+          <path d="M80 125C80 125 38 92 38 65C38 51 49 42 61 42C69 42 75 46 80 52C85 46 91 42 99 42C111 42 122 51 122 65C122 92 80 125 80 125Z" fill="#C22E2E"/>
+          <path d="M62 75H73L78 63L84 87L90 71H98" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
 
-        <p class="statistic-number">For every minute without defibrillation, survival decreases by 7&ndash;10%.</p>
-        <p class="statistic-text">Having AEDs readily available and knowing how to use them can dramatically increase survival rates for sudden cardiac arrest.</p>
-      </div>
-    </div>
+        <h1>Basic AED Awareness</h1>
+        <p class="subtitle">Need to Know to Save a Life</p>
 
-    <nav class="nav-footer" aria-label="Page navigation">
-      <button class="btn btn-secondary" onclick="navigateTo(3)" aria-label="Go back to previous page">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M10 13L5 8L10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        Back
-      </button>
-      <span class="page-indicator" aria-hidden="true">4 / 8</span>
-      <button class="btn btn-primary" onclick="navigateTo(5)" aria-label="Go to next page">
-        Next
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </button>
-    </nav>
-  </div>
-
-  <!-- ============================================================ -->
-  <!-- PAGE 5 — KNOWLEDGE CHECK 1                                   -->
-  <!-- ============================================================ -->
-  <div id="page-5" class="page" role="main" aria-label="Knowledge Check 1 - Page 5 of 8">
-    <header class="course-header">
-      <h1>Basic AED Awareness</h1>
-      <span class="header-progress" aria-label="Page 5 of 8">5 of 8</span>
-    </header>
-    <div class="progress-container" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="Course progress: 62%">
-      <div class="progress-bar" style="width: 62.5%"></div>
-    </div>
-
-    <div class="page-body">
-      <section class="quiz-section" aria-label="Knowledge Check Question 1">
-        <p class="quiz-question-label">Knowledge Check</p>
-        <h2 class="quiz-question" id="q1-text">What does AED stand for?</h2>
-
-        <div class="quiz-options" role="radiogroup" aria-labelledby="q1-text">
-          <button class="quiz-option" role="radio" aria-checked="false" onclick="selectQuizOption(1, this, 0)" data-question="1" data-index="0">
-            <span class="option-letter" aria-hidden="true">A</span>
-            <span>Automated Emergency Device</span>
-          </button>
-          <button class="quiz-option" role="radio" aria-checked="false" onclick="selectQuizOption(1, this, 1)" data-question="1" data-index="1">
-            <span class="option-letter" aria-hidden="true">B</span>
-            <span>Automated External Defibrillator</span>
-          </button>
-          <button class="quiz-option" role="radio" aria-checked="false" onclick="selectQuizOption(1, this, 2)" data-question="1" data-index="2">
-            <span class="option-letter" aria-hidden="true">C</span>
-            <span>Automatic Electrical Defibrillator</span>
-          </button>
-          <button class="quiz-option" role="radio" aria-checked="false" onclick="selectQuizOption(1, this, 3)" data-question="1" data-index="3">
-            <span class="option-letter" aria-hidden="true">D</span>
-            <span>Advanced Emergency Defibrillator</span>
-          </button>
-        </div>
-
-        <div id="feedback-q1" class="quiz-feedback" role="alert"></div>
-
-        <div class="quiz-submit-row">
-          <button id="submit-q1" class="btn btn-primary" onclick="submitQuiz(1)" disabled aria-label="Submit your answer">Submit Answer</button>
-        </div>
-      </section>
-    </div>
-
-    <nav class="nav-footer" aria-label="Page navigation">
-      <button class="btn btn-secondary" onclick="navigateTo(4)" aria-label="Go back to previous page">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M10 13L5 8L10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        Back
-      </button>
-      <span class="page-indicator" aria-hidden="true">5 / 8</span>
-      <button class="btn btn-primary" onclick="navigateTo(6)" aria-label="Go to next page">
-        Next
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </button>
-    </nav>
-  </div>
-
-  <!-- ============================================================ -->
-  <!-- PAGE 6 — KNOWLEDGE CHECK 2                                   -->
-  <!-- ============================================================ -->
-  <div id="page-6" class="page" role="main" aria-label="Knowledge Check 2 - Page 6 of 8">
-    <header class="course-header">
-      <h1>Basic AED Awareness</h1>
-      <span class="header-progress" aria-label="Page 6 of 8">6 of 8</span>
-    </header>
-    <div class="progress-container" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="Course progress: 75%">
-      <div class="progress-bar" style="width: 75%"></div>
-    </div>
-
-    <div class="page-body">
-      <section class="quiz-section" aria-label="Knowledge Check Question 2">
-        <p class="quiz-question-label">Knowledge Check</p>
-        <h2 class="quiz-question" id="q2-text">What is the first thing you should do before using an AED?</h2>
-
-        <div class="quiz-options" role="radiogroup" aria-labelledby="q2-text">
-          <button class="quiz-option" role="radio" aria-checked="false" onclick="selectQuizOption(2, this, 0)" data-question="2" data-index="0">
-            <span class="option-letter" aria-hidden="true">A</span>
-            <span>Attach the electrode pads</span>
-          </button>
-          <button class="quiz-option" role="radio" aria-checked="false" onclick="selectQuizOption(2, this, 1)" data-question="2" data-index="1">
-            <span class="option-letter" aria-hidden="true">B</span>
-            <span>Press the shock button</span>
-          </button>
-          <button class="quiz-option" role="radio" aria-checked="false" onclick="selectQuizOption(2, this, 2)" data-question="2" data-index="2">
-            <span class="option-letter" aria-hidden="true">C</span>
-            <span>Call 911 or local emergency number</span>
-          </button>
-          <button class="quiz-option" role="radio" aria-checked="false" onclick="selectQuizOption(2, this, 3)" data-question="2" data-index="3">
-            <span class="option-letter" aria-hidden="true">D</span>
-            <span>Check for a pulse for 5 minutes</span>
-          </button>
-        </div>
-
-        <div id="feedback-q2" class="quiz-feedback" role="alert"></div>
-
-        <div class="quiz-submit-row">
-          <button id="submit-q2" class="btn btn-primary" onclick="submitQuiz(2)" disabled aria-label="Submit your answer">Submit Answer</button>
-        </div>
-      </section>
-    </div>
-
-    <nav class="nav-footer" aria-label="Page navigation">
-      <button class="btn btn-secondary" onclick="navigateTo(5)" aria-label="Go back to previous page">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M10 13L5 8L10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        Back
-      </button>
-      <span class="page-indicator" aria-hidden="true">6 / 8</span>
-      <button class="btn btn-primary" onclick="navigateTo(7)" aria-label="Go to next page">
-        Next
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </button>
-    </nav>
-  </div>
-
-  <!-- ============================================================ -->
-  <!-- PAGE 7 — KNOWLEDGE CHECK 3                                   -->
-  <!-- ============================================================ -->
-  <div id="page-7" class="page" role="main" aria-label="Knowledge Check 3 - Page 7 of 8">
-    <header class="course-header">
-      <h1>Basic AED Awareness</h1>
-      <span class="header-progress" aria-label="Page 7 of 8">7 of 8</span>
-    </header>
-    <div class="progress-container" role="progressbar" aria-valuenow="87" aria-valuemin="0" aria-valuemax="100" aria-label="Course progress: 87%">
-      <div class="progress-bar" style="width: 87.5%"></div>
-    </div>
-
-    <div class="page-body">
-      <section class="quiz-section" aria-label="Knowledge Check Question 3">
-        <p class="quiz-question-label">Knowledge Check</p>
-        <h2 class="quiz-question" id="q3-text">By how much does the chance of survival decrease for every minute without defibrillation?</h2>
-
-        <div class="quiz-options" role="radiogroup" aria-labelledby="q3-text">
-          <button class="quiz-option" role="radio" aria-checked="false" onclick="selectQuizOption(3, this, 0)" data-question="3" data-index="0">
-            <span class="option-letter" aria-hidden="true">A</span>
-            <span>1&ndash;3%</span>
-          </button>
-          <button class="quiz-option" role="radio" aria-checked="false" onclick="selectQuizOption(3, this, 1)" data-question="3" data-index="1">
-            <span class="option-letter" aria-hidden="true">B</span>
-            <span>3&ndash;5%</span>
-          </button>
-          <button class="quiz-option" role="radio" aria-checked="false" onclick="selectQuizOption(3, this, 2)" data-question="3" data-index="2">
-            <span class="option-letter" aria-hidden="true">C</span>
-            <span>7&ndash;10%</span>
-          </button>
-          <button class="quiz-option" role="radio" aria-checked="false" onclick="selectQuizOption(3, this, 3)" data-question="3" data-index="3">
-            <span class="option-letter" aria-hidden="true">D</span>
-            <span>15&ndash;20%</span>
-          </button>
-        </div>
-
-        <div id="feedback-q3" class="quiz-feedback" role="alert"></div>
-
-        <div class="quiz-submit-row">
-          <button id="submit-q3" class="btn btn-primary" onclick="submitQuiz(3)" disabled aria-label="Submit your answer">Submit Answer</button>
-        </div>
-      </section>
-    </div>
-
-    <nav class="nav-footer" aria-label="Page navigation">
-      <button class="btn btn-secondary" onclick="navigateTo(6)" aria-label="Go back to previous page">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M10 13L5 8L10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        Back
-      </button>
-      <span class="page-indicator" aria-hidden="true">7 / 8</span>
-      <button class="btn btn-primary" onclick="navigateTo(8)" aria-label="Go to next page">
-        Next
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </button>
-    </nav>
-  </div>
-
-  <!-- ============================================================ -->
-  <!-- PAGE 8 — COURSE COMPLETE / SUMMARY                           -->
-  <!-- ============================================================ -->
-  <div id="page-8" class="page" role="main" aria-label="Course Complete - Summary page">
-    <header class="course-header">
-      <h1>Basic AED Awareness</h1>
-      <span class="header-progress" aria-label="Page 8 of 8">8 of 8</span>
-    </header>
-    <div class="progress-container" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Course progress: 100%">
-      <div class="progress-bar" style="width: 100%"></div>
-    </div>
-
-    <div class="page-body">
-      <div class="final-page">
-        <!-- Completion checkmark icon -->
-        <svg class="final-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <circle cx="50" cy="50" r="48" fill="#ECFDF5" stroke="#1B7A6E" stroke-width="2"/>
-          <path d="M30 52L44 66L70 36" stroke="#1B7A6E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-
-        <h2>Course Complete!</h2>
-        <p class="caption">You have completed the Basic AED Awareness course.</p>
-
-        <div class="score-display" id="final-score" aria-live="polite">0 / 3</div>
-        <p class="score-label">Questions Answered Correctly</p>
-
-        <div class="score-breakdown" id="score-breakdown" aria-label="Score breakdown by question">
-          <h3>Your Results</h3>
-          <div id="score-details">
-            <!-- Populated dynamically -->
-          </div>
-        </div>
-
-        <button class="btn btn-success" onclick="closeCourse()" aria-label="Close course and submit results">
-          Close Course
+        <button class="btn btn-primary" onclick="navigateTo(2)" aria-label="Begin Course - navigate to first lesson">
+          Begin Course
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
+
+        <p class="caption">Estimated time: 10 minutes</p>
       </div>
     </div>
-  </div>
+
+    <!-- ============================================================ -->
+    <!-- PAGE 2 — WHAT IS AN AED?                                     -->
+    <!-- ============================================================ -->
+    <div id="page-2" class="page" role="main" aria-label="What is an AED - Page 2 of 6">
+      <header class="course-header-dark">
+        <span class="header-title">Basic AED Awareness</span>
+        <span class="header-progress-text" aria-label="Page 2 of 6">2 of 6</span>
+      </header>
+      <div class="progress-bar-top" role="progressbar" aria-valuenow="33" aria-valuemin="0" aria-valuemax="100" aria-label="Course progress: 33%">
+        <div class="fill" style="width: 33%"></div>
+      </div>
+
+      <div class="page-body">
+        <section class="content-section">
+          <h2>What is an AED?</h2>
+          <p>An <strong>Automated External Defibrillator (AED)</strong> is a portable electronic device that automatically diagnoses life-threatening cardiac arrhythmias and delivers an electrical shock to restore a normal heart rhythm.</p>
+          <p>AEDs are designed to be used by non-medical personnel. They provide step-by-step voice and visual prompts to guide the user through the process.</p>
+
+          <div class="content-image-container">
+            <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of an Automated External Defibrillator device with electrode pads">
+              <rect x="10" y="10" width="380" height="240" rx="16" fill="#F8F5F2"/>
+              <rect x="120" y="40" width="160" height="120" rx="12" fill="#1A1A2E"/>
+              <rect x="130" y="50" width="140" height="60" rx="6" fill="#2D4A3E"/>
+              <path d="M170 70L185 85L210 65" stroke="#1B7A6E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M200 100C200 100 185 92 185 85C185 81 188 78 192 78C195 78 198 80 200 82C202 80 205 78 208 78C212 78 215 81 215 85C215 92 200 100 200 100Z" fill="#C22E2E"/>
+              <circle cx="155" cy="140" r="10" fill="#1B7A6E"/>
+              <text x="155" y="144" text-anchor="middle" fill="white" font-size="12" font-weight="bold">I</text>
+              <circle cx="245" cy="140" r="6" fill="#C22E2E"/>
+              <path d="M140 160L100 200" stroke="#6B7280" stroke-width="2" stroke-dasharray="4 2"/>
+              <path d="M260 160L300 200" stroke="#6B7280" stroke-width="2" stroke-dasharray="4 2"/>
+              <rect x="70" y="195" width="60" height="40" rx="8" fill="#F8F5F2" stroke="#6B7280" stroke-width="1.5"/>
+              <text x="100" y="218" text-anchor="middle" fill="#6B7280" font-size="10">PAD 1</text>
+              <rect x="270" y="195" width="60" height="40" rx="8" fill="#F8F5F2" stroke="#6B7280" stroke-width="1.5"/>
+              <text x="300" y="218" text-anchor="middle" fill="#6B7280" font-size="10">PAD 2</text>
+            </svg>
+          </div>
+        </section>
+      </div>
+
+      <nav class="nav-footer" aria-label="Page navigation">
+        <button class="btn btn-secondary" onclick="navigateTo(1)" aria-label="Go back to welcome page">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M10 13L5 8L10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Back
+        </button>
+        <div class="nav-center">
+          <span class="page-text" aria-hidden="true">2 of 6</span>
+          <div class="nav-progress-track" role="progressbar" aria-valuenow="33" aria-valuemin="0" aria-valuemax="100">
+            <div class="nav-progress-fill" style="width: 33%"></div>
+          </div>
+        </div>
+        <button class="btn btn-dark" onclick="navigateTo(3)" aria-label="Go to next page">
+          Next
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </nav>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- PAGE 3 — HOW TO USE AN AED: STEP BY STEP                    -->
+    <!-- ============================================================ -->
+    <div id="page-3" class="page" role="main" aria-label="How to Use an AED Step by Step - Page 3 of 6">
+      <header class="course-header-dark">
+        <span class="header-title">Basic AED Awareness</span>
+        <span class="header-progress-text" aria-label="Page 3 of 6">3 of 6</span>
+      </header>
+      <div class="progress-bar-top" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" aria-label="Course progress: 50%">
+        <div class="fill" style="width: 50%"></div>
+      </div>
+
+      <div class="page-body">
+        <section class="content-section">
+          <h2>How to Use an AED: Step by Step</h2>
+          <p class="steps-instruction">Click each step to learn more.</p>
+
+          <div class="steps-grid" role="list" aria-label="AED usage steps">
+            <button class="step-card" role="listitem"
+                    onclick="toggleStep(this, 1)"
+                    aria-expanded="false"
+                    aria-controls="step-detail-1"
+                    data-step="1">
+              <span class="step-number" aria-hidden="true">1</span>
+              <div class="step-title">Call 911</div>
+              <div class="step-detail" id="step-detail-1">
+                Before using the AED, call 911 (or your local emergency number) or instruct someone nearby to call. Early activation of emergency services is critical for survival.
+              </div>
+            </button>
+
+            <button class="step-card" role="listitem"
+                    onclick="toggleStep(this, 2)"
+                    aria-expanded="false"
+                    aria-controls="step-detail-2"
+                    data-step="2">
+              <span class="step-number" aria-hidden="true">2</span>
+              <div class="step-title">Power on the AED</div>
+              <div class="step-detail" id="step-detail-2">
+                Open the AED case and press the power button. The device will begin giving you voice prompts. Follow the audio and visual instructions carefully.
+              </div>
+            </button>
+
+            <button class="step-card" role="listitem"
+                    onclick="toggleStep(this, 3)"
+                    aria-expanded="false"
+                    aria-controls="step-detail-3"
+                    data-step="3">
+              <span class="step-number" aria-hidden="true">3</span>
+              <div class="step-title">Attach the pads</div>
+              <div class="step-detail" id="step-detail-3">
+                Remove or cut away clothing from the chest. Peel the backing from the electrode pads and place them exactly as shown in the diagrams on the pads &mdash; one on the upper right chest, one on the lower left side.
+              </div>
+            </button>
+
+            <button class="step-card" role="listitem"
+                    onclick="toggleStep(this, 4)"
+                    aria-expanded="false"
+                    aria-controls="step-detail-4"
+                    data-step="4">
+              <span class="step-number" aria-hidden="true">4</span>
+              <div class="step-title">Deliver the shock</div>
+              <div class="step-detail" id="step-detail-4">
+                The AED will analyze the heart rhythm. If a shock is advised, make sure no one is touching the person and press the shock button. Continue CPR as directed by the device until help arrives.
+              </div>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <nav class="nav-footer" aria-label="Page navigation">
+        <button class="btn btn-secondary" onclick="navigateTo(2)" aria-label="Go back to previous page">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M10 13L5 8L10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Back
+        </button>
+        <div class="nav-center">
+          <span class="page-text" aria-hidden="true">3 of 6</span>
+          <div class="nav-progress-track" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
+            <div class="nav-progress-fill" style="width: 50%"></div>
+          </div>
+        </div>
+        <button class="btn btn-dark" onclick="navigateTo(4)" aria-label="Go to next page">
+          Next
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </nav>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- PAGE 4 — KEY STATISTIC                                       -->
+    <!-- ============================================================ -->
+    <div id="page-4" class="page" role="main" aria-label="Key Statistic - Page 4 of 6">
+      <header class="course-header-dark">
+        <span class="header-title">Basic AED Awareness</span>
+        <span class="header-progress-text" aria-label="Page 4 of 6">4 of 6</span>
+      </header>
+      <div class="progress-bar-top" role="progressbar" aria-valuenow="67" aria-valuemin="0" aria-valuemax="100" aria-label="Course progress: 67%">
+        <div class="fill" style="width: 67%"></div>
+      </div>
+
+      <div class="page-body">
+        <div class="statistic-page">
+          <svg class="statistic-icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="40" cy="40" r="38" fill="#FEF2F2" stroke="#C22E2E" stroke-width="2"/>
+            <path d="M40 58C40 58 22 46 22 34C22 28 26 24 32 24C36 24 39 26 40 29C41 26 44 24 48 24C54 24 58 28 58 34C58 46 40 58 40 58Z" fill="#C22E2E"/>
+          </svg>
+
+          <p class="statistic-number">For every minute without defibrillation, survival decreases by 7&ndash;10%.</p>
+          <p class="statistic-text">Having AEDs readily available and knowing how to use them can dramatically increase survival rates for sudden cardiac arrest.</p>
+        </div>
+      </div>
+
+      <nav class="nav-footer" aria-label="Page navigation">
+        <button class="btn btn-secondary" onclick="navigateTo(3)" aria-label="Go back to previous page">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M10 13L5 8L10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Back
+        </button>
+        <div class="nav-center">
+          <span class="page-text" aria-hidden="true">4 of 6</span>
+          <div class="nav-progress-track" role="progressbar" aria-valuenow="67" aria-valuemin="0" aria-valuemax="100">
+            <div class="nav-progress-fill" style="width: 67%"></div>
+          </div>
+        </div>
+        <button class="btn btn-dark" onclick="navigateTo(5)" aria-label="Go to next page">
+          Next
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </nav>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- PAGE 5 — KNOWLEDGE CHECK                                     -->
+    <!-- ============================================================ -->
+    <div id="page-5" class="page" role="main" aria-label="Knowledge Check - Page 5 of 6">
+      <header class="course-header-light">
+        <span class="header-title">Basic AED Awareness</span>
+      </header>
+
+      <div class="page-body">
+        <section class="quiz-section" aria-label="Knowledge Check">
+          <p class="quiz-question-label" id="q1-label">Knowledge Check</p>
+          <h2 class="quiz-question" id="q1-text">What should you do immediately after the AED delivers a shock?</h2>
+
+          <div class="quiz-options" role="radiogroup" aria-labelledby="q1-text">
+            <button class="quiz-option" role="radio" aria-checked="false" onclick="selectQuizOption(1, this, 0)" data-question="1" data-index="0">
+              <span class="option-indicator" aria-hidden="true">
+                <span class="indicator-letter">A</span>
+                <svg class="indicator-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+              </span>
+              <span class="option-text">Turn off the AED</span>
+            </button>
+            <button class="quiz-option" role="radio" aria-checked="false" onclick="selectQuizOption(1, this, 1)" data-question="1" data-index="1">
+              <span class="option-indicator" aria-hidden="true">
+                <span class="indicator-letter">B</span>
+                <svg class="indicator-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+              </span>
+              <span class="option-text">Wait for the AED to reanalyze</span>
+            </button>
+            <button class="quiz-option" role="radio" aria-checked="false" onclick="selectQuizOption(1, this, 2)" data-question="1" data-index="2">
+              <span class="option-indicator" aria-hidden="true">
+                <span class="indicator-letter">C</span>
+                <svg class="indicator-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="option-text">Resume CPR immediately</span>
+            </button>
+            <button class="quiz-option" role="radio" aria-checked="false" onclick="selectQuizOption(1, this, 3)" data-question="1" data-index="3">
+              <span class="option-indicator" aria-hidden="true">
+                <span class="indicator-letter">D</span>
+                <svg class="indicator-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+              </span>
+              <span class="option-text">Remove the electrode pads</span>
+            </button>
+          </div>
+
+          <div id="feedback-q1" class="quiz-feedback" role="alert"></div>
+
+          <div class="quiz-submit-row">
+            <button id="submit-q1" class="btn btn-primary" onclick="submitQuiz(1)" disabled aria-label="Submit your answer">Submit Answer</button>
+          </div>
+        </section>
+      </div>
+
+      <nav class="nav-footer" aria-label="Page navigation">
+        <button class="btn btn-secondary" onclick="navigateTo(4)" aria-label="Go back to previous page">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M10 13L5 8L10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Back
+        </button>
+        <div class="nav-center">
+          <span class="page-text" aria-hidden="true">5 of 6</span>
+          <div class="nav-progress-track" role="progressbar" aria-valuenow="83" aria-valuemin="0" aria-valuemax="100">
+            <div class="nav-progress-fill" style="width: 83%"></div>
+          </div>
+        </div>
+        <button id="next-btn-5" class="btn btn-dark" onclick="navigateTo(6)" aria-label="Go to next page">
+          Next
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </nav>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- PAGE 6 — COURSE COMPLETE                                     -->
+    <!-- ============================================================ -->
+    <div id="page-6" class="page" role="main" aria-label="Course Complete - Page 6 of 6">
+      <header class="course-header-light">
+        <span class="header-title">Basic AED Awareness</span>
+      </header>
+
+      <div class="page-body">
+        <div class="final-page">
+          <!-- Green checkmark circle -->
+          <svg class="final-icon" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="45" cy="45" r="43" fill="#ECFDF5" stroke="#1B7A6E" stroke-width="2"/>
+            <path d="M27 46L39 58L63 32" stroke="#1B7A6E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+
+          <h2>Course Complete!</h2>
+
+          <div class="score-display" id="final-score" aria-live="polite">Your Score: 0/1 (0%)</div>
+
+          <p class="score-description">You've completed the Basic AED Awareness course. Remember, knowing how to use an AED and acting quickly can save lives.</p>
+
+          <div class="takeaway-cards">
+            <div class="takeaway-card">
+              <svg class="takeaway-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <path d="M20 35C20 35 5 25 5 15C5 10 9 6 14 6C17 6 19 8 20 10C21 8 23 6 26 6C31 6 35 10 35 15C35 25 20 35 20 35Z" fill="#C22E2E"/>
+              </svg>
+              <p>Locate the nearest AED in your workplace or community.</p>
+            </div>
+            <div class="takeaway-card">
+              <svg class="takeaway-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <circle cx="20" cy="20" r="16" stroke="#1A1A2E" stroke-width="2.5" fill="none"/>
+                <path d="M20 10V21L27 25" stroke="#1A1A2E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <p>Every minute counts &mdash; act fast and call 911.</p>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" onclick="closeCourse()" aria-label="Close course and submit results">
+            Close Course
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-footer" aria-label="Page navigation">
+        <button class="btn btn-secondary" onclick="navigateTo(5)" aria-label="Go back to previous page">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M10 13L5 8L10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Back
+        </button>
+        <div class="nav-center">
+          <span class="page-text" aria-hidden="true">6 of 6</span>
+          <div class="nav-progress-track" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+            <div class="nav-progress-fill" style="width: 100%"></div>
+          </div>
+        </div>
+        <div class="nav-spacer"></div>
+      </nav>
+    </div>
+
+  </div><!-- /.course-card -->
 
   <!-- ============================================================ -->
   <!-- JAVASCRIPT — Navigation, SCORM, Tracking, Quiz Logic         -->
@@ -1172,7 +1105,6 @@
       var api = null;
       var initialized = false;
 
-      // Scan window hierarchy for the SCORM API
       function findAPI(win) {
         var attempts = 0;
         while (win && !win.API && attempts < 10) {
@@ -1207,44 +1139,26 @@
 
       function setValue(key, value) {
         if (api && initialized) {
-          try {
-            api.LMSSetValue(key, String(value));
-          } catch (e) {
-            console.warn('SCORM setValue error:', key, e);
-          }
+          try { api.LMSSetValue(key, String(value)); } catch (e) { console.warn('SCORM setValue:', key, e); }
         }
       }
 
       function getValue(key) {
         if (api && initialized) {
-          try {
-            return api.LMSGetValue(key);
-          } catch (e) {
-            console.warn('SCORM getValue error:', key, e);
-            return '';
-          }
+          try { return api.LMSGetValue(key); } catch (e) { return ''; }
         }
         return '';
       }
 
       function commit() {
         if (api && initialized) {
-          try {
-            api.LMSCommit('');
-          } catch (e) {
-            console.warn('SCORM commit error:', e);
-          }
+          try { api.LMSCommit(''); } catch (e) { console.warn('SCORM commit:', e); }
         }
       }
 
       function finish() {
         if (api && initialized) {
-          try {
-            api.LMSFinish('');
-            initialized = false;
-          } catch (e) {
-            console.warn('SCORM finish error:', e);
-          }
+          try { api.LMSFinish(''); initialized = false; } catch (e) { console.warn('SCORM finish:', e); }
         }
       }
 
@@ -1270,13 +1184,10 @@
 
       function getSuspendData() {
         var raw = getValue('cmi.suspend_data');
-        if (raw) {
-          try { return JSON.parse(raw); } catch (e) { return null; }
-        }
+        if (raw) { try { return JSON.parse(raw); } catch (e) { return null; } }
         return null;
       }
 
-      // SCORM 1.2 interaction tracking
       function setInteraction(index, id, type, response, result, latency) {
         var prefix = 'cmi.interactions.' + index;
         setValue(prefix + '.id', id);
@@ -1288,17 +1199,9 @@
       }
 
       return {
-        init: init,
-        setValue: setValue,
-        getValue: getValue,
-        commit: commit,
-        finish: finish,
-        setScore: setScore,
-        setStatus: setStatus,
-        setSessionTime: setSessionTime,
-        setSuspendData: setSuspendData,
-        getSuspendData: getSuspendData,
-        setInteraction: setInteraction,
+        init: init, setValue: setValue, getValue: getValue, commit: commit, finish: finish,
+        setScore: setScore, setStatus: setStatus, setSessionTime: setSessionTime,
+        setSuspendData: setSuspendData, getSuspendData: getSuspendData, setInteraction: setInteraction,
         isInitialized: function () { return initialized; }
       };
     })();
@@ -1306,63 +1209,29 @@
     /* ==========================================================
        COURSE STATE
        ========================================================== */
-    var TOTAL_PAGES = 8;
+    var TOTAL_PAGES = 6;
     var currentPage = 1;
     var courseStartTime = new Date();
     var pageStartTime = new Date();
     var interactionIndex = 0;
 
-    // Time tracking per page (in seconds)
     var pageTimeSpent = {};
-    for (var i = 1; i <= TOTAL_PAGES; i++) {
-      pageTimeSpent[i] = 0;
-    }
+    for (var i = 1; i <= TOTAL_PAGES; i++) pageTimeSpent[i] = 0;
 
-    // Click/interaction tracking
     var interactionLog = [];
 
-    // Quiz data
     var quizData = {
       1: {
-        question: 'What does AED stand for?',
+        question: 'What should you do immediately after the AED delivers a shock?',
         options: [
-          'Automated Emergency Device',
-          'Automated External Defibrillator',
-          'Automatic Electrical Defibrillator',
-          'Advanced Emergency Defibrillator'
-        ],
-        correctIndex: 1,
-        explanation: 'AED stands for Automated External Defibrillator — a portable device that can check the heart rhythm and deliver a shock if needed.',
-        selectedIndex: null,
-        isCorrect: null,
-        attempts: 0,
-        submitted: false
-      },
-      2: {
-        question: 'What is the first thing you should do before using an AED?',
-        options: [
-          'Attach the electrode pads',
-          'Press the shock button',
-          'Call 911 or local emergency number',
-          'Check for a pulse for 5 minutes'
+          'Turn off the AED',
+          'Wait for the AED to reanalyze',
+          'Resume CPR immediately',
+          'Remove the electrode pads'
         ],
         correctIndex: 2,
-        explanation: 'Always call 911 or your local emergency number first. Early activation of emergency medical services is a critical step in the chain of survival.',
-        selectedIndex: null,
-        isCorrect: null,
-        attempts: 0,
-        submitted: false
-      },
-      3: {
-        question: 'By how much does the chance of survival decrease for every minute without defibrillation?',
-        options: [
-          '1–3%',
-          '3–5%',
-          '7–10%',
-          '15–20%'
-        ],
-        correctIndex: 2,
-        explanation: 'For every minute without defibrillation, survival rates decrease by 7–10%. This is why having accessible AEDs and trained bystanders is so important.',
+        correctExplanation: 'You should resume CPR immediately after the AED delivers a shock. Continue CPR for about 2 minutes until the AED re-analyzes.',
+        incorrectExplanation: 'The correct answer is C. You should resume CPR immediately after a shock. Don\'t turn off the AED \u2014 it will continue to monitor the heart rhythm.',
         selectedIndex: null,
         isCorrect: null,
         attempts: 0,
@@ -1370,7 +1239,6 @@
       }
     };
 
-    // Steps tracking for page 3
     var stepsClicked = { 1: false, 2: false, 3: false, 4: false };
 
     /* ==========================================================
@@ -1381,7 +1249,6 @@
       showPage(1);
     });
 
-    // Save time on unload
     window.addEventListener('beforeunload', function () {
       recordPageTime();
       saveTrackingData();
@@ -1397,36 +1264,30 @@
       if (pageNum < 1 || pageNum > TOTAL_PAGES) return;
 
       recordPageTime();
-      logInteraction('navigation', 'navigate_to_page_' + pageNum, 'Page ' + currentPage + ' → Page ' + pageNum);
+      logInteraction('navigation', 'navigate_to_page_' + pageNum, 'Page ' + currentPage + ' \u2192 Page ' + pageNum);
 
       currentPage = pageNum;
       showPage(pageNum);
       pageStartTime = new Date();
 
-      // If arriving at final page, compute score
       if (pageNum === TOTAL_PAGES) {
         renderFinalScore();
       }
 
-      // Update SCORM bookmark
       SCORM.setValue('cmi.core.lesson_location', String(pageNum));
       saveTrackingData();
       SCORM.commit();
 
-      // Announce to screen readers
       announce('Page ' + pageNum + ' of ' + TOTAL_PAGES);
     }
 
     function showPage(pageNum) {
       var pages = document.querySelectorAll('.page');
-      pages.forEach(function (p) {
-        p.classList.remove('active');
-      });
+      pages.forEach(function (p) { p.classList.remove('active'); });
 
       var target = document.getElementById('page-' + pageNum);
       if (target) {
         target.classList.add('active');
-        // Focus management for accessibility
         target.setAttribute('tabindex', '-1');
         target.focus({ preventScroll: false });
         window.scrollTo(0, 0);
@@ -1446,20 +1307,10 @@
         logInteraction('step_click', 'step_' + stepNum, 'Expanded step ' + stepNum + ': ' + el.querySelector('.step-title').textContent);
       }
 
-      // Track via SCORM interactions
-      SCORM.setInteraction(
-        interactionIndex++,
-        'step_' + stepNum,
-        'other',
-        wasExpanded ? 'collapse' : 'expand',
-        'neutral',
-        null
-      );
+      SCORM.setInteraction(interactionIndex++, 'step_' + stepNum, 'other', wasExpanded ? 'collapse' : 'expand', 'neutral', null);
       SCORM.commit();
 
-      // Screen reader announcement
-      var action = wasExpanded ? 'collapsed' : 'expanded';
-      announce('Step ' + stepNum + ' ' + action);
+      announce('Step ' + stepNum + ' ' + (wasExpanded ? 'collapsed' : 'expanded'));
     }
 
     /* ==========================================================
@@ -1469,7 +1320,6 @@
       var q = quizData[qNum];
       if (q.submitted) return;
 
-      // Deselect all in this question
       var container = el.parentNode;
       container.querySelectorAll('.quiz-option').forEach(function (opt) {
         opt.classList.remove('selected');
@@ -1480,7 +1330,6 @@
       el.setAttribute('aria-checked', 'true');
       q.selectedIndex = optionIndex;
 
-      // Enable submit button
       document.getElementById('submit-q' + qNum).disabled = false;
 
       logInteraction('quiz_select', 'q' + qNum + '_option_' + optionIndex, 'Selected: ' + q.options[optionIndex]);
@@ -1494,12 +1343,14 @@
       q.isCorrect = (q.selectedIndex === q.correctIndex);
       q.submitted = true;
 
-      var container = document.querySelector('#page-' + (qNum + 4) + ' .quiz-options');
+      // Find quiz page (quiz 1 is on page 5)
+      var quizPageNum = qNum + 4;
+      var container = document.querySelector('#page-' + quizPageNum + ' .quiz-options');
       var options = container.querySelectorAll('.quiz-option');
 
-      // Mark correct / incorrect visually
       options.forEach(function (opt, idx) {
         opt.classList.add('disabled');
+        opt.classList.remove('selected');
         if (idx === q.correctIndex) {
           opt.classList.add('correct');
         } else if (idx === q.selectedIndex && !q.isCorrect) {
@@ -1507,31 +1358,30 @@
         }
       });
 
-      // Show feedback
+      // Show feedback with left border accent
       var feedback = document.getElementById('feedback-q' + qNum);
       feedback.classList.add('visible');
       if (q.isCorrect) {
         feedback.classList.add('correct');
-        feedback.innerHTML = '<strong>Correct!</strong> ' + q.explanation;
+        feedback.innerHTML = '<div class="feedback-title">\u2713 Correct!</div><p style="margin:0">' + q.correctExplanation + '</p>';
       } else {
         feedback.classList.add('incorrect');
-        feedback.innerHTML = '<strong>Incorrect.</strong> ' + q.explanation;
+        feedback.innerHTML = '<div class="feedback-title">\u2717 Not quite.</div><p style="margin:0">' + q.incorrectExplanation + '</p>';
       }
 
-      // Disable submit button
+      // Disable submit
       document.getElementById('submit-q' + qNum).disabled = true;
 
-      // SCORM interaction
-      SCORM.setInteraction(
-        interactionIndex++,
-        'quiz_q' + qNum,
-        'choice',
-        String(q.selectedIndex),
-        q.isCorrect ? 'correct' : 'wrong',
-        null
-      );
+      // Change Next button to primary red after quiz submission
+      var nextBtn = document.getElementById('next-btn-' + quizPageNum);
+      if (nextBtn) {
+        nextBtn.classList.remove('btn-dark');
+        nextBtn.classList.add('btn-primary');
+      }
 
-      // Log
+      // SCORM interaction
+      SCORM.setInteraction(interactionIndex++, 'quiz_q' + qNum, 'choice', String(q.selectedIndex), q.isCorrect ? 'correct' : 'wrong', null);
+
       logInteraction('quiz_submit', 'q' + qNum, JSON.stringify({
         question: q.question,
         selected: q.options[q.selectedIndex],
@@ -1542,7 +1392,7 @@
       saveTrackingData();
       SCORM.commit();
 
-      announce(q.isCorrect ? 'Correct answer!' : 'Incorrect answer. ' + q.explanation);
+      announce(q.isCorrect ? 'Correct!' : 'Not quite. ' + q.incorrectExplanation);
     }
 
     /* ==========================================================
@@ -1551,27 +1401,15 @@
     function renderFinalScore() {
       var correct = 0;
       var total = Object.keys(quizData).length;
-      var detailsHTML = '';
 
       for (var qNum in quizData) {
-        var q = quizData[qNum];
-        var status = q.submitted ? (q.isCorrect ? 'Correct' : 'Incorrect') : 'Not Attempted';
-        var cssClass = q.isCorrect ? 'result-correct' : 'result-incorrect';
-        if (!q.submitted) cssClass = '';
-
-        if (q.isCorrect) correct++;
-
-        detailsHTML += '<div class="score-row">' +
-          '<span>Q' + qNum + ': ' + q.question + '</span>' +
-          '<span class="' + cssClass + '">' + status + '</span>' +
-          '</div>';
+        if (quizData[qNum].isCorrect) correct++;
       }
 
-      document.getElementById('final-score').textContent = correct + ' / ' + total;
-      document.getElementById('score-details').innerHTML = detailsHTML;
+      var pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      document.getElementById('final-score').textContent = 'Your Score: ' + correct + '/' + total + ' (' + pct + '%)';
 
       // SCORM score
-      var pct = Math.round((correct / total) * 100);
       SCORM.setScore(pct, 100, 0);
       SCORM.setStatus(pct >= 70 ? 'passed' : 'failed');
       SCORM.commit();
@@ -1591,11 +1429,7 @@
 
       announce('Course completed. You may close this window.');
 
-      // Attempt to close window (may be blocked by browser)
-      try {
-        window.close();
-      } catch (e) {
-        // Show message if window can't close
+      try { window.close(); } catch (e) {
         alert('Course complete! You may now close this window.');
       }
     }
@@ -1605,20 +1439,17 @@
        ========================================================== */
     function recordPageTime() {
       var now = new Date();
-      var elapsed = (now - pageStartTime) / 1000; // seconds
+      var elapsed = (now - pageStartTime) / 1000;
       pageTimeSpent[currentPage] = (pageTimeSpent[currentPage] || 0) + elapsed;
       pageStartTime = now;
     }
 
     function getTotalTime() {
       var total = 0;
-      for (var p in pageTimeSpent) {
-        total += pageTimeSpent[p];
-      }
+      for (var p in pageTimeSpent) total += pageTimeSpent[p];
       return total;
     }
 
-    // Format seconds to SCORM 1.2 time format: HHHH:MM:SS.SS
     function formatSCORMTime(totalSeconds) {
       var hours = Math.floor(totalSeconds / 3600);
       var minutes = Math.floor((totalSeconds % 3600) / 60);
@@ -1637,16 +1468,13 @@
        ========================================================== */
     function logInteraction(type, id, detail) {
       interactionLog.push({
-        type: type,
-        id: id,
-        detail: detail,
-        timestamp: new Date().toISOString(),
-        page: currentPage
+        type: type, id: id, detail: detail,
+        timestamp: new Date().toISOString(), page: currentPage
       });
     }
 
     /* ==========================================================
-       SAVE / RESTORE TRACKING DATA
+       SAVE TRACKING DATA
        ========================================================== */
     function saveTrackingData() {
       var data = {
@@ -1660,10 +1488,8 @@
       for (var qNum in quizData) {
         var q = quizData[qNum];
         data.quizData[qNum] = {
-          selectedIndex: q.selectedIndex,
-          isCorrect: q.isCorrect,
-          attempts: q.attempts,
-          submitted: q.submitted
+          selectedIndex: q.selectedIndex, isCorrect: q.isCorrect,
+          attempts: q.attempts, submitted: q.submitted
         };
       }
 
@@ -1677,10 +1503,7 @@
       var region = document.getElementById('live-region');
       if (region) {
         region.textContent = '';
-        // Brief delay for screen readers to register the change
-        setTimeout(function () {
-          region.textContent = message;
-        }, 100);
+        setTimeout(function () { region.textContent = message; }, 100);
       }
     }
 
@@ -1688,10 +1511,8 @@
        KEYBOARD SUPPORT
        ========================================================== */
     document.addEventListener('keydown', function (e) {
-      // Allow Escape to close expanded steps
       if (e.key === 'Escape') {
-        var expandedCards = document.querySelectorAll('.step-card.expanded');
-        expandedCards.forEach(function (card) {
+        document.querySelectorAll('.step-card.expanded').forEach(function (card) {
           card.classList.remove('expanded');
           card.setAttribute('aria-expanded', 'false');
         });
